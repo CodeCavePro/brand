@@ -14,7 +14,7 @@ import type {
   CrmSubmitResult,
   ICrmFormClient,
 } from "../../lib/crm/types";
-import { isCorrectEmailFormat, isCorrectLinkedInFormat } from "@helpers/form-validator.ts";
+import { isCorrectEmailFormat, normalizeLinkedInPage } from "@helpers/form-validator.ts";
 import { formatMessage, useBrandMessages } from "../../lib/i18n/messages.ts";
 
 /* This component knows nothing about HubSpot, or about any other CRM. It is
@@ -93,9 +93,14 @@ const validateForm = () => {
     email.error = messages.contactForm.invalidEmail
     isValid = false
   }
-  if (linkedInPage.value !== '' && !isCorrectLinkedInFormat(linkedInPage.value)) {
-    linkedInPage.error = messages.contactForm.invalidLinkedIn
-    isValid = false
+  if (linkedInPage.value.trim() !== '') {
+    const normalized = normalizeLinkedInPage(linkedInPage.value)
+    if (normalized === null) {
+      linkedInPage.error = messages.contactForm.invalidLinkedIn
+      isValid = false
+    } else {
+      linkedInPage.value = normalized
+    }
   }
   if (description.maxLength !== undefined && description.value.length > description.maxLength) {
     description.error = formatMessage(messages.contactForm.tooLong, { max: description.maxLength })
