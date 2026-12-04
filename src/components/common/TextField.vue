@@ -40,15 +40,22 @@ const autoResize = (event: Event) => {
         {{ label }}
       </label>
 
-      <textarea
-        ref="textareaRef"
-        :id="id"
-        :placeholder="placeholder"
-        :value="modelValue"
-        @input="autoResize"
-        :class="`w-full flex-grow resize-none placeholder:pt-1.5 placeholder:text-xs placeholder:text-body-secondary outline-none
-        ${isError ? 'text-error focus:text-error' : 'text-hovered focus:text-hovered'}`"
-      />
+      <div class="relative flex-grow flex mt-1">
+        <span
+          v-if="placeholder && !modelValue"
+          aria-hidden="true"
+          class="absolute inset-x-0 top-0 truncate pointer-events-none text-hovered/40"
+        >{{ placeholder }}</span>
+        <textarea
+          ref="textareaRef"
+          :id="id"
+          :aria-placeholder="placeholder || undefined"
+          :value="modelValue"
+          @input="autoResize"
+          :class="`w-full flex-grow resize-none outline-none
+          ${isError ? 'text-error focus:text-error' : 'text-hovered focus:text-hovered'}`"
+        />
+      </div>
     </div>
     <span v-if="isError" class="text-error text-xs">
       {{ errorMessage }}

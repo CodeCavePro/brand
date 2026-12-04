@@ -22,11 +22,11 @@ defineEmits(['update:modelValue'])
          the flow above the input rather than floating over its top padding, as
          TextField's does: a label that wraps, as a translated one in half a
          form's width does, now pushes the input down instead of covering what
-         was typed. -mb-1 keeps a one-line field 66px high with its text where
-         it was. -->
+         was typed. The input's pb-2 keeps a one-line field 66px high with its
+         text sitting low, near the bottom edge. -->
     <div :class="`input-box flex flex-col bg-surface-secondary rounded-lg border border-surface-tertiary
       hover:bg-surface-tertiary transition-colors ${isError ? 'input-error' : ''}`">
-      <label :for="id" class="flex items-center gap-0.5 px-3 pt-3 -mb-1 font-bold text-heading text-sm">
+      <label :for="id" class="flex items-center gap-0.5 px-3 pt-3 font-bold text-heading text-sm">
         <span>{{ label }}</span>
         <AsteriskIcon v-if="isRequired" />
       </label>
@@ -42,7 +42,7 @@ defineEmits(['update:modelValue'])
         :aria-invalid="isError ? 'true' : undefined"
         :aria-describedby="isError ? `${id}-error` : undefined"
         :class="`
-          w-full px-3 pb-3 bg-transparent rounded-b-lg placeholder:text-xs placeholder:text-body-secondary
+          w-full px-3 pb-2 bg-transparent rounded-b-lg text-ellipsis placeholder:text-hovered/40
           focus:outline-none
           ${isError ? 'text-error focus:text-error' : 'text-hovered focus:text-hovered'}
          `" />

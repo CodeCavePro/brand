@@ -43,12 +43,13 @@ interface FormField<T = string> {
 
 const createFormField = <T,>(name: keyof ContactFormDefinition, value: T): FormField<T> => {
   const spec = props.definition[name]
+  const fallback = (messages.contactForm as unknown as Record<string, string | undefined>)[`${name}Placeholder`]
 
   return {
     value,
     error: '',
     label: spec.label,
-    placeholder: spec.placeholder,
+    placeholder: spec.placeholder || fallback,
     required: spec.required,
     ...(spec.maxLength === undefined ? {} : { maxLength: spec.maxLength }),
   }

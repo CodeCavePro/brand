@@ -38,6 +38,13 @@ export interface BrandMessages {
     notSent: string
     /** Accessible name of the button that dismisses either alert. */
     closeAlert: string
+    /** Each field's placeholder, an example value, shown when the form definition gives none. */
+    emailPlaceholder: string
+    firstNamePlaceholder: string
+    lastNamePlaceholder: string
+    companyNamePlaceholder: string
+    linkedinCompanyPagePlaceholder: string
+    descriptionPlaceholder: string
   }
   articlePreview: {
     /** {minutes}: the article's reading time. */
@@ -82,6 +89,12 @@ export const ENGLISH_BRAND_MESSAGES: BrandMessages = {
     sent: 'Sent! We will contact you within next 1-3 business days.',
     notSent: 'We could not send your request. Please try again, or email us at hello@codecave.pro.',
     closeAlert: 'Close',
+    emailPlaceholder: 'johndoe@gmail.com',
+    firstNamePlaceholder: 'John',
+    lastNamePlaceholder: 'Doe',
+    companyNamePlaceholder: 'Company Inc.',
+    linkedinCompanyPagePlaceholder: 'https://linkedin.com/...',
+    descriptionPlaceholder: 'We need a HubSpot integration for our online store.',
   },
   articlePreview: {
     readingTime: 'Reading time: {minutes} m.',
